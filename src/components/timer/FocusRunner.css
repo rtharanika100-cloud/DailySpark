@@ -1,0 +1,169 @@
+.ff-runner-stage {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.5rem;
+  background-color: rgb(var(--ff-bg));
+  border: 1px solid rgb(var(--ff-border));
+}
+
+.ff-runner-track {
+  position: relative;
+  width: 44px;
+  height: 36px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.ff-runner-figure {
+  transform-origin: 22px 26px;
+}
+
+.ff-runner-leg-front {
+  transform-origin: 21px 21px;
+}
+
+.ff-runner-leg-back {
+  transform-origin: 21px 21px;
+}
+
+.ff-runner-arm-front {
+  transform-origin: 21px 15px;
+}
+
+.ff-runner-arm-back {
+  transform-origin: 21px 15px;
+}
+
+.ff-runner-scarf {
+  transform-origin: 18px 13px;
+}
+
+.ff-runner-ground {
+  stroke: rgb(var(--ff-border-hover));
+  stroke-dasharray: 4 5;
+  stroke-dashoffset: 0;
+}
+
+/* Active running animation */
+.ff-runner--running .ff-runner-figure {
+  animation: ffRunnerBob 0.52s ease-in-out infinite;
+}
+
+.ff-runner--running .ff-runner-leg-front {
+  animation: ffStrideA 0.52s ease-in-out infinite;
+}
+
+.ff-runner--running .ff-runner-leg-back {
+  animation: ffStrideB 0.52s ease-in-out infinite;
+}
+
+.ff-runner--running .ff-runner-arm-front {
+  animation: ffArmA 0.52s ease-in-out infinite;
+}
+
+.ff-runner--running .ff-runner-arm-back {
+  animation: ffArmB 0.52s ease-in-out infinite;
+}
+
+.ff-runner--running .ff-runner-scarf {
+  animation: ffScarfWave 0.52s ease-in-out infinite;
+}
+
+.ff-runner--running .ff-runner-ground {
+  animation: ffGroundSlide 0.52s linear infinite;
+}
+
+/* Paused state freezes stride mid-step cleanly */
+.ff-runner--paused .ff-runner-figure,
+.ff-runner--paused .ff-runner-leg-front,
+.ff-runner--paused .ff-runner-leg-back,
+.ff-runner--paused .ff-runner-arm-front,
+.ff-runner--paused .ff-runner-arm-back,
+.ff-runner--paused .ff-runner-scarf,
+.ff-runner--paused .ff-runner-ground {
+  animation-play-state: paused;
+}
+
+@keyframes ffRunnerBob {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-1.8px);
+  }
+}
+
+@keyframes ffStrideA {
+  0%,
+  100% {
+    transform: rotate(24deg);
+  }
+  50% {
+    transform: rotate(-22deg);
+  }
+}
+
+@keyframes ffStrideB {
+  0%,
+  100% {
+    transform: rotate(-22deg);
+  }
+  50% {
+    transform: rotate(24deg);
+  }
+}
+
+@keyframes ffArmA {
+  0%,
+  100% {
+    transform: rotate(-20deg);
+  }
+  50% {
+    transform: rotate(22deg);
+  }
+}
+
+@keyframes ffArmB {
+  0%,
+  100% {
+    transform: rotate(22deg);
+  }
+  50% {
+    transform: rotate(-20deg);
+  }
+}
+
+@keyframes ffScarfWave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-8deg);
+  }
+}
+
+@keyframes ffGroundSlide {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ff-runner--running .ff-runner-figure,
+  .ff-runner--running .ff-runner-leg-front,
+  .ff-runner--running .ff-runner-leg-back,
+  .ff-runner--running .ff-runner-arm-front,
+  .ff-runner--running .ff-runner-arm-back,
+  .ff-runner--running .ff-runner-scarf,
+  .ff-runner--running .ff-runner-ground {
+    animation: none;
+  }
+}
