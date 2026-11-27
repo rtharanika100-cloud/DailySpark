@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --ff-bg: 248 243 236;            /* #F8F3EC */
+  --ff-surface: 255 255 255;       /* #FFFFFF */
+  --ff-track: 239 231 220;         /* #EFE7DC */
+  --ff-primary: 166 95 72;         /* #A65F48 */
+  --ff-primary-hover: 146 81 60;   /* #92513C */
+  --ff-accent: 211 154 127;        /* #D39A7F */
+  --ff-text: 52 41 35;             /* #342923 */
+  --ff-text-secondary: 139 129 121;/* #8B8179 */
+  --ff-border: 234 224 213;        /* #EAE0D5 */
+  --ff-border-hover: 215 201 186;  /* #D7C9BA */
+  --ff-success: 102 131 106;       /* #66836A */
+  --ff-warning: 185 130 58;        /* #B9823A (accessible warm amber) */
+  --ff-error: 184 92 80;           /* #B85C50 */
+  --ff-info: 113 139 165;          /* #718BA5 */
+  --ff-shadow-card: 0 1px 2px rgba(52, 41, 35, 0.04);
+  --ff-shadow-elevated: 0 4px 12px rgba(52, 41, 35, 0.06);
+  --ff-scrollbar-thumb: #DDD2C5;
+  --ff-scrollbar-hover: #C8B9A8;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --ff-bg: 25 21 19;               /* #191513 Warm Espresso Charcoal */
+  --ff-surface: 35 29 26;          /* #231D1A Cocoa Surface */
+  --ff-track: 46 38 34;            /* #2E2622 Subtle Muted Track */
+  --ff-primary: 200 122 96;        /* #C87A60 Luminous Terracotta */
+  --ff-primary-hover: 182 107 82;  /* #B66B52 */
+  --ff-accent: 217 164 139;        /* #D9A48B Soft Clay */
+  --ff-text: 243 236 228;          /* #F3ECE4 Warm Ivory */
+  --ff-text-secondary: 168 157 147;/* #A89D93 Warm Taupe */
+  --ff-border: 56 47 42;           /* #382F2A Hairline Umber */
+  --ff-border-hover: 75 64 57;     /* #4B4039 */
+  --ff-success: 122 158 127;       /* #7A9E7F */
+  --ff-warning: 220 165 97;        /* #DCA561 */
+  --ff-error: 206 110 97;          /* #CE6E61 */
+  --ff-info: 131 160 189;          /* #83A0BD */
+  --ff-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --ff-shadow-elevated: 0 6px 16px rgba(0, 0, 0, 0.36);
+  --ff-scrollbar-thumb: #3D332D;
+  --ff-scrollbar-hover: #52453E;
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    background-color: rgb(var(--ff-bg));
+    color: rgb(var(--ff-text));
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: rgb(var(--ff-bg));
+    color: rgb(var(--ff-text));
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle coordinated scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ff-scrollbar-thumb);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ff-scrollbar-hover);
+}
+
+@keyframes ffFadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ff-fade-in {
+  animation: ffFadeSlideIn 180ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
